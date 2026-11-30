@@ -21,8 +21,9 @@ Strict recovery means an observed fault, a **new grasp**, and later goal
 arrival. Recovery-data BC improved by 42 and 68 percentage points on the two
 fault conditions. Its 6-point clean-task difference has a conservative 95%
 interval of -31.5 to +42.4 points, so these data do not establish that clean
-performance is unaffected. The [interactive results page](docs/) shows all six
-conditions and the uncut replays. See the [English](portfolio/CASE_STUDY.en.md)
+performance is unaffected. The [interactive results page](https://linxiushen.github.io/grasp-recovery-bench/)
+shows all six conditions and the uncut replays; its [source is in `docs/`](docs/).
+See the [English](portfolio/CASE_STUDY.en.md)
 or [Chinese](portfolio/CASE_STUDY.zh-CN.md) case study for a compact account.
 
 中文概要：项目在仿真中比较正常示教与加入抓空、掉落恢复示教的视觉策略；固定种子、逐回合记录、实际故障核验和置信区间可复现。当前没有购买或测试实体机械臂。
