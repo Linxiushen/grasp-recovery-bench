@@ -1,0 +1,34 @@
+{
+  "model_sha256": "19c04c3ac53f555aa0b9f36c18683d5fea214af82f1de81b45d41df61dc30846",
+  "source_sha256": "265e2561a0df7c017fbc62e2109e8415d29ba926c89dd2d35adfcf23901b2582",
+  "shift_x_pixels": 4,
+  "seeds": [
+    11000,
+    11001,
+    11002,
+    11003,
+    11004,
+    11005,
+    11006,
+    11007,
+    11008,
+    11009,
+    11010,
+    11011,
+    11012,
+    11013,
+    11014,
+    11015,
+    11016,
+    11017,
+    11018,
+    11019
+  ],
+  "conditions": [
+    "clean",
+    "missed_grasp",
+    "dropped_object"
+  ],
+  "policy_input_transform": "horizontal image translation, zero fill",
+  "simulator_input": "unchanged"
+}

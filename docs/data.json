@@ -1,0 +1,867 @@
+{
+  "title": "Grasp Recovery Bench",
+  "scope": "Meta-World Sawyer pick-place-v3 \u00b7 simulation only",
+  "seed_count": 50,
+  "episode_count": 1200,
+  "conditions": [
+    {
+      "id": "missed_grasp",
+      "label": "Missed grasp",
+      "description": "Object moved 6.5 cm during the first near-grasp approach",
+      "policies": {
+        "bc_clean": {
+          "label": "BC \u00b7 clean only",
+          "goal": {
+            "count": 1,
+            "total": 50,
+            "rate": 0.02,
+            "ci95": [
+              0.003539259271646236,
+              0.10495443589637815
+            ]
+          },
+          "faults": {
+            "count": 49,
+            "total": 50,
+            "rate": 0.98,
+            "ci95": [
+              0.8950455641036219,
+              0.9964607407283539
+            ]
+          },
+          "strict": {
+            "count": 0,
+            "total": 49,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.07269781922049637
+            ]
+          }
+        },
+        "bc_mixed": {
+          "label": "BC \u00b7 with recovery",
+          "goal": {
+            "count": 22,
+            "total": 50,
+            "rate": 0.44,
+            "ci95": [
+              0.3116219921125717,
+              0.5769397197834315
+            ]
+          },
+          "faults": {
+            "count": 49,
+            "total": 50,
+            "rate": 0.98,
+            "ci95": [
+              0.8950455641036219,
+              0.9964607407283539
+            ]
+          },
+          "strict": {
+            "count": 21,
+            "total": 49,
+            "rate": 0.42857142857142855,
+            "ci95": [
+              0.30023319078881594,
+              0.5672950690998263
+            ]
+          }
+        },
+        "vision_controller": {
+          "label": "Visual controller",
+          "goal": {
+            "count": 49,
+            "total": 50,
+            "rate": 0.98,
+            "ci95": [
+              0.8950455641036219,
+              0.9964607407283539
+            ]
+          },
+          "faults": {
+            "count": 49,
+            "total": 50,
+            "rate": 0.98,
+            "ci95": [
+              0.8950455641036219,
+              0.9964607407283539
+            ]
+          },
+          "strict": {
+            "count": 49,
+            "total": 49,
+            "rate": 1.0,
+            "ci95": [
+              0.9273021807795035,
+              1.0
+            ]
+          }
+        },
+        "recovery_teacher": {
+          "label": "Privileged teacher",
+          "goal": {
+            "count": 50,
+            "total": 50,
+            "rate": 1.0,
+            "ci95": [
+              0.9286524008666414,
+              1.0
+            ]
+          },
+          "faults": {
+            "count": 50,
+            "total": 50,
+            "rate": 1.0,
+            "ci95": [
+              0.9286524008666414,
+              1.0
+            ]
+          },
+          "strict": {
+            "count": 45,
+            "total": 50,
+            "rate": 0.9,
+            "ci95": [
+              0.7863976856252035,
+              0.9565242350681096
+            ]
+          }
+        }
+      },
+      "bc_delta": {
+        "n_pairs": 50,
+        "wins": 21,
+        "losses": 0,
+        "ties": 29,
+        "delta": 0.42,
+        "delta_ci95": [
+          0.043190996258832826,
+          0.7178540949283418
+        ],
+        "sign_test_pvalue": 9.5367431640625e-07,
+        "bootstrap_ci95": [
+          0.28,
+          0.56
+        ]
+      },
+      "source": "https://github.com/Linxiushen/grasp-recovery-bench/tree/main/results/2026-11-30"
+    },
+    {
+      "id": "dropped_object",
+      "label": "Object dropped",
+      "description": "Gripper forced open after the object was lifted",
+      "policies": {
+        "bc_clean": {
+          "label": "BC \u00b7 clean only",
+          "goal": {
+            "count": 8,
+            "total": 50,
+            "rate": 0.16,
+            "ci95": [
+              0.08337420678033404,
+              0.2851421606303499
+            ]
+          },
+          "faults": {
+            "count": 41,
+            "total": 50,
+            "rate": 0.82,
+            "ci95": [
+              0.6920394632569922,
+              0.9022980732976582
+            ]
+          },
+          "strict": {
+            "count": 0,
+            "total": 41,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.08566757018443186
+            ]
+          }
+        },
+        "bc_mixed": {
+          "label": "BC \u00b7 with recovery",
+          "goal": {
+            "count": 43,
+            "total": 50,
+            "rate": 0.86,
+            "ci95": [
+              0.7381380628941446,
+              0.9304916657298371
+            ]
+          },
+          "faults": {
+            "count": 42,
+            "total": 50,
+            "rate": 0.84,
+            "ci95": [
+              0.7148578393696501,
+              0.916625793219666
+            ]
+          },
+          "strict": {
+            "count": 34,
+            "total": 42,
+            "rate": 0.8095238095238095,
+            "ci95": [
+              0.6669922598996131,
+              0.9001799171835226
+            ]
+          }
+        },
+        "vision_controller": {
+          "label": "Visual controller",
+          "goal": {
+            "count": 49,
+            "total": 50,
+            "rate": 0.98,
+            "ci95": [
+              0.8950455641036219,
+              0.9964607407283539
+            ]
+          },
+          "faults": {
+            "count": 49,
+            "total": 50,
+            "rate": 0.98,
+            "ci95": [
+              0.8950455641036219,
+              0.9964607407283539
+            ]
+          },
+          "strict": {
+            "count": 49,
+            "total": 49,
+            "rate": 1.0,
+            "ci95": [
+              0.9273021807795035,
+              1.0
+            ]
+          }
+        },
+        "recovery_teacher": {
+          "label": "Privileged teacher",
+          "goal": {
+            "count": 49,
+            "total": 50,
+            "rate": 0.98,
+            "ci95": [
+              0.8950455641036219,
+              0.9964607407283539
+            ]
+          },
+          "faults": {
+            "count": 42,
+            "total": 50,
+            "rate": 0.84,
+            "ci95": [
+              0.7148578393696501,
+              0.916625793219666
+            ]
+          },
+          "strict": {
+            "count": 39,
+            "total": 42,
+            "rate": 0.9285714285714286,
+            "ci95": [
+              0.8099057319884169,
+              0.9754095901266941
+            ]
+          }
+        }
+      },
+      "bc_delta": {
+        "n_pairs": 50,
+        "wins": 34,
+        "losses": 0,
+        "ties": 16,
+        "delta": 0.68,
+        "delta_ci95": [
+          0.3408844886869482,
+          0.8918199231026125
+        ],
+        "sign_test_pvalue": 1.1641532182693481e-10,
+        "bootstrap_ci95": [
+          0.54,
+          0.8
+        ]
+      },
+      "source": "https://github.com/Linxiushen/grasp-recovery-bench/tree/main/results/2026-11-30"
+    },
+    {
+      "id": "missed_grasp_large",
+      "label": "Larger miss",
+      "description": "Object moved 9 cm during the first near-grasp approach",
+      "policies": {
+        "bc_clean": {
+          "label": "BC \u00b7 clean only",
+          "goal": {
+            "count": 1,
+            "total": 50,
+            "rate": 0.02,
+            "ci95": [
+              0.003539259271646236,
+              0.10495443589637815
+            ]
+          },
+          "faults": {
+            "count": 49,
+            "total": 50,
+            "rate": 0.98,
+            "ci95": [
+              0.8950455641036219,
+              0.9964607407283539
+            ]
+          },
+          "strict": {
+            "count": 0,
+            "total": 49,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.07269781922049637
+            ]
+          }
+        },
+        "bc_mixed": {
+          "label": "BC \u00b7 with recovery",
+          "goal": {
+            "count": 12,
+            "total": 50,
+            "rate": 0.24,
+            "ci95": [
+              0.1429739139699173,
+              0.3741268375794292
+            ]
+          },
+          "faults": {
+            "count": 49,
+            "total": 50,
+            "rate": 0.98,
+            "ci95": [
+              0.8950455641036219,
+              0.9964607407283539
+            ]
+          },
+          "strict": {
+            "count": 11,
+            "total": 49,
+            "rate": 0.22448979591836735,
+            "ci95": [
+              0.13024970149659185,
+              0.35878787235959997
+            ]
+          }
+        },
+        "vision_controller": {
+          "label": "Visual controller",
+          "goal": {
+            "count": 49,
+            "total": 50,
+            "rate": 0.98,
+            "ci95": [
+              0.8950455641036219,
+              0.9964607407283539
+            ]
+          },
+          "faults": {
+            "count": 49,
+            "total": 50,
+            "rate": 0.98,
+            "ci95": [
+              0.8950455641036219,
+              0.9964607407283539
+            ]
+          },
+          "strict": {
+            "count": 49,
+            "total": 49,
+            "rate": 1.0,
+            "ci95": [
+              0.9273021807795035,
+              1.0
+            ]
+          }
+        },
+        "recovery_teacher": {
+          "label": "Privileged teacher",
+          "goal": {
+            "count": 50,
+            "total": 50,
+            "rate": 1.0,
+            "ci95": [
+              0.9286524008666414,
+              1.0
+            ]
+          },
+          "faults": {
+            "count": 50,
+            "total": 50,
+            "rate": 1.0,
+            "ci95": [
+              0.9286524008666414,
+              1.0
+            ]
+          },
+          "strict": {
+            "count": 45,
+            "total": 50,
+            "rate": 0.9,
+            "ci95": [
+              0.7863976856252035,
+              0.9565242350681096
+            ]
+          }
+        }
+      },
+      "bc_delta": {
+        "n_pairs": 50,
+        "wins": 11,
+        "losses": 0,
+        "ties": 39,
+        "delta": 0.22,
+        "delta_ci95": [
+          -0.1623170954237868,
+          0.5609154974380821
+        ],
+        "sign_test_pvalue": 0.0009765625,
+        "bootstrap_ci95": [
+          0.12,
+          0.34
+        ]
+      },
+      "source": "https://github.com/Linxiushen/grasp-recovery-bench/tree/main/results/2026-11-30"
+    },
+    {
+      "id": "missed_grasp_fixed",
+      "label": "Fixed-time miss",
+      "description": "Object moved at step 23 for every policy",
+      "policies": {
+        "bc_clean": {
+          "label": "BC \u00b7 clean only",
+          "goal": {
+            "count": 2,
+            "total": 50,
+            "rate": 0.04,
+            "ci95": [
+              0.011038884327619805,
+              0.1346009068750702
+            ]
+          },
+          "faults": {
+            "count": 50,
+            "total": 50,
+            "rate": 1.0,
+            "ci95": [
+              0.9286524008666414,
+              1.0
+            ]
+          },
+          "strict": {
+            "count": 0,
+            "total": 50,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.07134759913335872
+            ]
+          }
+        },
+        "bc_mixed": {
+          "label": "BC \u00b7 with recovery",
+          "goal": {
+            "count": 14,
+            "total": 50,
+            "rate": 0.28,
+            "ci95": [
+              0.17474170665911232,
+              0.4166512369595657
+            ]
+          },
+          "faults": {
+            "count": 50,
+            "total": 50,
+            "rate": 1.0,
+            "ci95": [
+              0.9286524008666414,
+              1.0
+            ]
+          },
+          "strict": {
+            "count": 12,
+            "total": 50,
+            "rate": 0.24,
+            "ci95": [
+              0.1429739139699173,
+              0.3741268375794292
+            ]
+          }
+        },
+        "vision_controller": {
+          "label": "Visual controller",
+          "goal": {
+            "count": 50,
+            "total": 50,
+            "rate": 1.0,
+            "ci95": [
+              0.9286524008666414,
+              1.0
+            ]
+          },
+          "faults": {
+            "count": 50,
+            "total": 50,
+            "rate": 1.0,
+            "ci95": [
+              0.9286524008666414,
+              1.0
+            ]
+          },
+          "strict": {
+            "count": 50,
+            "total": 50,
+            "rate": 1.0,
+            "ci95": [
+              0.9286524008666414,
+              1.0
+            ]
+          }
+        },
+        "recovery_teacher": {
+          "label": "Privileged teacher",
+          "goal": {
+            "count": 50,
+            "total": 50,
+            "rate": 1.0,
+            "ci95": [
+              0.9286524008666414,
+              1.0
+            ]
+          },
+          "faults": {
+            "count": 50,
+            "total": 50,
+            "rate": 1.0,
+            "ci95": [
+              0.9286524008666414,
+              1.0
+            ]
+          },
+          "strict": {
+            "count": 44,
+            "total": 50,
+            "rate": 0.88,
+            "ci95": [
+              0.7619518261679701,
+              0.9438239984906773
+            ]
+          }
+        }
+      },
+      "bc_delta": {
+        "n_pairs": 50,
+        "wins": 12,
+        "losses": 0,
+        "ties": 38,
+        "delta": 0.24,
+        "delta_ci95": [
+          -0.1425065408628916,
+          0.5773441995725392
+        ],
+        "sign_test_pvalue": 0.00048828125,
+        "bootstrap_ci95": [
+          0.12,
+          0.36
+        ]
+      },
+      "source": "https://github.com/Linxiushen/grasp-recovery-bench/tree/main/results/2026-11-30"
+    },
+    {
+      "id": "dropped_object_late",
+      "label": "Later drop",
+      "description": "Gripper forced open only after a higher lift",
+      "policies": {
+        "bc_clean": {
+          "label": "BC \u00b7 clean only",
+          "goal": {
+            "count": 25,
+            "total": 50,
+            "rate": 0.5,
+            "ci95": [
+              0.3664451431682858,
+              0.6335548568317142
+            ]
+          },
+          "faults": {
+            "count": 20,
+            "total": 50,
+            "rate": 0.4,
+            "ci95": [
+              0.27608389730256544,
+              0.5381856225241064
+            ]
+          },
+          "strict": {
+            "count": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16112515805281938
+            ]
+          }
+        },
+        "bc_mixed": {
+          "label": "BC \u00b7 with recovery",
+          "goal": {
+            "count": 30,
+            "total": 50,
+            "rate": 0.6,
+            "ci95": [
+              0.4618143774758936,
+              0.7239161026974346
+            ]
+          },
+          "faults": {
+            "count": 23,
+            "total": 50,
+            "rate": 0.46,
+            "ci95": [
+              0.3296965219222435,
+              0.5960112860084253
+            ]
+          },
+          "strict": {
+            "count": 4,
+            "total": 23,
+            "rate": 0.17391304347826086,
+            "ci95": [
+              0.06978653563062565,
+              0.3713764764022614
+            ]
+          }
+        },
+        "vision_controller": {
+          "label": "Visual controller",
+          "goal": {
+            "count": 48,
+            "total": 50,
+            "rate": 0.96,
+            "ci95": [
+              0.8653990931249297,
+              0.9889611156723802
+            ]
+          },
+          "faults": {
+            "count": 44,
+            "total": 50,
+            "rate": 0.88,
+            "ci95": [
+              0.7619518261679701,
+              0.9438239984906773
+            ]
+          },
+          "strict": {
+            "count": 43,
+            "total": 44,
+            "rate": 0.9772727272727273,
+            "ci95": [
+              0.8819229030178671,
+              0.9959767479399467
+            ]
+          }
+        },
+        "recovery_teacher": {
+          "label": "Privileged teacher",
+          "goal": {
+            "count": 41,
+            "total": 50,
+            "rate": 0.82,
+            "ci95": [
+              0.6920394632569922,
+              0.9022980732976582
+            ]
+          },
+          "faults": {
+            "count": 23,
+            "total": 50,
+            "rate": 0.46,
+            "ci95": [
+              0.3296965219222435,
+              0.5960112860084253
+            ]
+          },
+          "strict": {
+            "count": 14,
+            "total": 23,
+            "rate": 0.6086956521739131,
+            "ci95": [
+              0.4078552239138171,
+              0.7784237720752205
+            ]
+          }
+        }
+      },
+      "bc_delta": {
+        "n_pairs": 50,
+        "wins": 4,
+        "losses": 0,
+        "ties": 46,
+        "delta": 0.08,
+        "delta_ci95": [
+          -0.29676732977777054,
+          0.44170781533551073
+        ],
+        "sign_test_pvalue": 0.125,
+        "bootstrap_ci95": [
+          0.02,
+          0.16
+        ]
+      },
+      "source": "https://github.com/Linxiushen/grasp-recovery-bench/tree/main/results/2026-11-30"
+    },
+    {
+      "id": "clean",
+      "label": "No fault",
+      "description": "Undisturbed pick and move to the target",
+      "policies": {
+        "bc_clean": {
+          "label": "BC \u00b7 clean only",
+          "goal": {
+            "count": 45,
+            "total": 50,
+            "rate": 0.9,
+            "ci95": [
+              0.7863976856252035,
+              0.9565242350681096
+            ]
+          },
+          "faults": null,
+          "strict": null
+        },
+        "bc_mixed": {
+          "label": "BC \u00b7 with recovery",
+          "goal": {
+            "count": 48,
+            "total": 50,
+            "rate": 0.96,
+            "ci95": [
+              0.8653990931249297,
+              0.9889611156723802
+            ]
+          },
+          "faults": null,
+          "strict": null
+        },
+        "vision_controller": {
+          "label": "Visual controller",
+          "goal": {
+            "count": 49,
+            "total": 50,
+            "rate": 0.98,
+            "ci95": [
+              0.8950455641036219,
+              0.9964607407283539
+            ]
+          },
+          "faults": null,
+          "strict": null
+        },
+        "recovery_teacher": {
+          "label": "Privileged teacher",
+          "goal": {
+            "count": 50,
+            "total": 50,
+            "rate": 1.0,
+            "ci95": [
+              0.9286524008666414,
+              1.0
+            ]
+          },
+          "faults": null,
+          "strict": null
+        }
+      },
+      "bc_delta": null,
+      "source": "https://github.com/Linxiushen/grasp-recovery-bench/tree/main/results/2026-11-30"
+    }
+  ],
+  "robustness": {
+    "clean": {
+      "vision_nominal": {
+        "count": 20,
+        "total": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "vision_shift_x4": {
+        "count": 1,
+        "total": 20,
+        "rate": 0.05,
+        "ci95": [
+          0.008881448800795402,
+          0.23613119344674205
+        ]
+      }
+    },
+    "dropped_object": {
+      "vision_nominal": {
+        "count": 20,
+        "total": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "vision_shift_x4": {
+        "count": 0,
+        "total": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.16112515805281938
+        ]
+      }
+    },
+    "missed_grasp": {
+      "vision_nominal": {
+        "count": 20,
+        "total": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "vision_shift_x4": {
+        "count": 0,
+        "total": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.16112515805281938
+        ]
+      }
+    }
+  },
+  "videos": [
+    {
+      "src": "media/demo_clean_vs_mixed_missed_10003.mp4",
+      "label": "Clean-only BC vs recovery BC",
+      "seed": 10003
+    },
+    {
+      "src": "media/demo_bc_vs_vision_missed_10000.mp4",
+      "label": "Recovery BC vs visual controller",
+      "seed": 10000
+    }
+  ]
+}

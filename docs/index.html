@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Inspect paired-seed simulated grasp recovery results, physical fault exposure, and uncut rollouts.">
+  <title>Grasp Recovery Bench · Results</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>GRASP RECOVERY BENCH</span>
+      </div>
+      <nav aria-label="Project links">
+        <a href="https://github.com/Linxiushen/grasp-recovery-bench">Source</a>
+        <a href="https://github.com/Linxiushen/grasp-recovery-bench/blob/main/RESULTS.md">Full results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell overview" aria-labelledby="page-title">
+      <div class="title-line">
+        <div>
+          <p class="eyebrow">SIMULATION EVALUATION / 2026-11-30</p>
+          <h1 id="page-title">Grasp Recovery Bench</h1>
+          <p class="subtitle">Meta-World Sawyer pick-place-v3 · visual closed-loop recovery</p>
+        </div>
+        <p class="scope-note">No physical robot or bin placement is evaluated.</p>
+      </div>
+      <dl class="study-meta">
+        <div><dt>Held-out seeds</dt><dd>50</dd></div>
+        <div><dt>Episodes</dt><dd>1,200</dd></div>
+        <div><dt>Conditions</dt><dd>6</dd></div>
+        <div><dt>Policy variants</dt><dd>4</dd></div>
+      </dl>
+    </section>
+
+    <section class="results-band" aria-labelledby="results-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PAIRED-SEED RESULTS</p>
+            <h2 id="results-title">Recovery by condition</h2>
+          </div>
+          <p>Goal reached means object-target distance ≤ 7 cm.</p>
+        </div>
+        <div id="condition-tabs" class="condition-tabs" role="tablist" aria-label="Fault condition"></div>
+        <div class="condition-context">
+          <div>
+            <h3 id="condition-name"></h3>
+            <p id="condition-description"></p>
+          </div>
+          <a id="raw-report" class="source-link" href="#">Raw reports <span aria-hidden="true">↗</span></a>
+        </div>
+        <div id="delta" class="delta-line" aria-live="polite"></div>
+        <div class="matrix-head" aria-hidden="true"><span>POLICY</span><span>GOAL REACHED</span><span>PHYSICAL FAULT</span><span>REGRASP + GOAL</span></div>
+        <div id="policy-rows" class="policy-rows"></div>
+        <p class="metric-note">Regrasp + goal is counted only after a verified fault. Fault exposure varies when the intervention waits for a policy to approach or lift.</p>
+      </div>
+    </section>
+
+    <section class="shell evidence" aria-labelledby="evidence-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RECORDED ROLLOUTS</p>
+          <h2 id="evidence-title">Uncut side-by-side traces</h2>
+        </div>
+        <p>Illustrative test seeds; every clip runs until the episode ends.</p>
+      </div>
+      <div class="video-switch" id="video-switch" role="tablist" aria-label="Rollout comparison"></div>
+      <div class="video-frame">
+        <video id="rollout-video" controls playsinline preload="metadata"></video>
+      </div>
+      <p id="video-caption" class="video-caption"></p>
+    </section>
+
+    <section class="stress-band" aria-labelledby="stress-title">
+      <div class="shell stress-layout">
+        <div>
+          <p class="eyebrow">ROBUSTNESS CHECK</p>
+          <h2 id="stress-title">Four pixels change the result</h2>
+          <p>The frozen controller received a 96 × 96 image shifted four pixels right. Simulator physics and controller code were unchanged.</p>
+        </div>
+        <div class="stress-table" id="stress-table"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Sawyer simulation · fixed marked camera · no sim-to-real claim</span>
+      <a href="https://github.com/Linxiushen/grasp-recovery-bench/blob/main/README.md">Method and reproduction</a>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

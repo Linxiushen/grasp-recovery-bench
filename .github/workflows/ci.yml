@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install headless OpenGL and project
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libgl1-mesa-dri libglfw3 xauth xvfb
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Simulator smoke test
+        run: xvfb-run -a python -m sim_recovery.smoke_simulator
+      - name: EnvHub adapter smoke test
+        run: xvfb-run -a python integrations/lerobot_envhub/smoke.py

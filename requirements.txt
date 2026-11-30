@@ -1,0 +1,11 @@
+# Tested with CPython 3.12 on Apple Silicon.
+metaworld==3.0.0
+mujoco==3.3.7
+gymnasium==1.2.2
+numpy==2.2.6
+packaging==25.0
+imageio==2.38.2
+imageio-ffmpeg==0.6.0
+Pillow==13.0.0
+scipy==1.18.1
+scikit-learn==1.7.2
